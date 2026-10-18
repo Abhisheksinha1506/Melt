@@ -1,0 +1,151 @@
+{
+  "date": "2026-10-18T09:13:10.374Z",
+  "browser": "Headless Chromium with WebGL2",
+  "checks": [
+    "The engine uses WebGL2 and a perspective camera",
+    "World atlas has fourteen working selection buttons",
+    "World 1 renders mesh geometry without a lost context",
+    "World 2 renders mesh geometry without a lost context",
+    "World 3 renders mesh geometry without a lost context",
+    "World 4 renders mesh geometry without a lost context",
+    "World 5 renders mesh geometry without a lost context",
+    "World 6 renders mesh geometry without a lost context",
+    "World 7 renders mesh geometry without a lost context",
+    "World 8 renders mesh geometry without a lost context",
+    "World 9 renders mesh geometry without a lost context",
+    "World 10 renders mesh geometry without a lost context",
+    "World 11 renders mesh geometry without a lost context",
+    "World 12 renders mesh geometry without a lost context",
+    "World 13 renders mesh geometry without a lost context",
+    "World 14 renders mesh geometry without a lost context",
+    "Every weapon has a real mesh model",
+    "Camera pitch changes three dimensional viewing direction",
+    "Aimed fire damages a visible mesh enemy",
+    "HUD shows the aimed enemy name and health",
+    "High quality enables real shadow mapping",
+    "Performance quality changes rendering resolution",
+    "Final encounter uses an open arena with a mesh boss",
+    "Boss defeat reaches the completed ending",
+    "Polished menu has no horizontal overflow at 390px",
+    "Polished menu has no horizontal overflow at 768px",
+    "Polished menu has no horizontal overflow at 1440px",
+    "No JavaScript or WebGL shader errors",
+    "All assets are local and present"
+  ],
+  "scenes": [
+    {
+      "index": 0,
+      "meshes": 281,
+      "sprites": 0,
+      "contextLost": false,
+      "glError": 0,
+      "geometries": 58
+    },
+    {
+      "index": 1,
+      "meshes": 301,
+      "sprites": 0,
+      "contextLost": false,
+      "glError": 0,
+      "geometries": 94
+    },
+    {
+      "index": 2,
+      "meshes": 325,
+      "sprites": 0,
+      "contextLost": false,
+      "glError": 0,
+      "geometries": 45
+    },
+    {
+      "index": 3,
+      "meshes": 341,
+      "sprites": 0,
+      "contextLost": false,
+      "glError": 0,
+      "geometries": 98
+    },
+    {
+      "index": 4,
+      "meshes": 363,
+      "sprites": 0,
+      "contextLost": false,
+      "glError": 0,
+      "geometries": 55
+    },
+    {
+      "index": 5,
+      "meshes": 385,
+      "sprites": 0,
+      "contextLost": false,
+      "glError": 0,
+      "geometries": 73
+    },
+    {
+      "index": 6,
+      "meshes": 239,
+      "sprites": 0,
+      "contextLost": false,
+      "glError": 0,
+      "geometries": 67
+    },
+    {
+      "index": 7,
+      "meshes": 421,
+      "sprites": 0,
+      "contextLost": false,
+      "glError": 0,
+      "geometries": 99
+    },
+    {
+      "index": 8,
+      "meshes": 445,
+      "sprites": 0,
+      "contextLost": false,
+      "glError": 0,
+      "geometries": 135
+    },
+    {
+      "index": 9,
+      "meshes": 260,
+      "sprites": 0,
+      "contextLost": false,
+      "glError": 0,
+      "geometries": 82
+    },
+    {
+      "index": 10,
+      "meshes": 487,
+      "sprites": 0,
+      "contextLost": false,
+      "glError": 0,
+      "geometries": 184
+    },
+    {
+      "index": 11,
+      "meshes": 500,
+      "sprites": 0,
+      "contextLost": false,
+      "glError": 0,
+      "geometries": 183
+    },
+    {
+      "index": 12,
+      "meshes": 510,
+      "sprites": 0,
+      "contextLost": false,
+      "glError": 0,
+      "geometries": 185
+    },
+    {
+      "index": 13,
+      "meshes": 305,
+      "sprites": 0,
+      "contextLost": false,
+      "glError": 0,
+      "geometries": 74
+    }
+  ],
+  "errors": [],
+  "failures": []
+}

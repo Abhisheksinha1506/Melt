@@ -1,0 +1,92 @@
+{
+  "state": "victory",
+  "ticks": 30623,
+  "simulatedSeconds": 510,
+  "remaining": 3090,
+  "lives": 3,
+  "kills": 130,
+  "score": 52402,
+  "damageReceived": 174,
+  "worldReached": 14,
+  "transitions": [
+    {
+      "level": 0,
+      "health": 100,
+      "remaining": 3573,
+      "kills": 5
+    },
+    {
+      "level": 1,
+      "health": 91,
+      "remaining": 3537,
+      "kills": 11
+    },
+    {
+      "level": 2,
+      "health": 100,
+      "remaining": 3496,
+      "kills": 19
+    },
+    {
+      "level": 3,
+      "health": 100,
+      "remaining": 3469,
+      "kills": 25
+    },
+    {
+      "level": 4,
+      "health": 100,
+      "remaining": 3445,
+      "kills": 28
+    },
+    {
+      "level": 5,
+      "health": 100,
+      "remaining": 3392,
+      "kills": 37
+    },
+    {
+      "level": 6,
+      "health": 100,
+      "remaining": 3366,
+      "kills": 45
+    },
+    {
+      "level": 7,
+      "health": 88,
+      "remaining": 3323,
+      "kills": 57
+    },
+    {
+      "level": 8,
+      "health": 100,
+      "remaining": 3291,
+      "kills": 66
+    },
+    {
+      "level": 9,
+      "health": 100,
+      "remaining": 3261,
+      "kills": 78
+    },
+    {
+      "level": 10,
+      "health": 100,
+      "remaining": 3205,
+      "kills": 87
+    },
+    {
+      "level": 11,
+      "health": 100,
+      "remaining": 3155,
+      "kills": 102
+    },
+    {
+      "level": 12,
+      "health": 85,
+      "remaining": 3121,
+      "kills": 113
+    }
+  ],
+  "method": "Deterministic simulated player with normal AI, damage, resource consumption and pickup mechanics. Not a manual human playthrough."
+}

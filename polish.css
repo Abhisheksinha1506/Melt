@@ -1,0 +1,1081 @@
+/* Version 2 presentation. No external fonts, images, or UI dependencies. */
+:root {
+  --gold: #d9bc85;
+  --teal: #9edbc7;
+  --muted: #9aada8;
+  --panel: #11232b;
+}
+.mobile-atlas { display: none; }
+@media (max-width:750px) { .mobile-atlas { display:block; } .mobile-atlas .action { width:100%; } }
+#world {
+  image-rendering: auto;
+  touch-action: none;
+}
+.grain {
+  opacity: 0.035;
+  background: repeating-linear-gradient(0deg, transparent 0, transparent 3px, #0003 4px);
+}
+.overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(6, 18, 26, 0.96),
+    rgba(9, 24, 32, 0.86) 39%,
+    rgba(10, 25, 31, 0.28) 72%,
+    rgba(7, 20, 29, 0.36)
+  );
+  backdrop-filter: blur(2px);
+}
+.shell {
+  padding: 30px 5.5vw;
+  max-width: 1680px;
+}
+.brand-bar {
+  padding-bottom: 19px;
+  border-color: #d2dbc529;
+}
+.micro-logo {
+  font-size: 17px;
+  letter-spacing: 7px;
+}
+.brand-bar small {
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+.menu-body {
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 8vw;
+  padding: 28px 0;
+  align-items: center;
+}
+.tag {
+  font-size: 9px;
+  letter-spacing: 2.4px;
+}
+.hero-title {
+  font-size: clamp(110px, 14vw, 204px);
+  margin: 24px 0 12px;
+  letter-spacing: -4px;
+  color: #eee7d6;
+  text-shadow: 4px 4px 0 #739c8b22;
+  line-height: 0.9;
+  transform: none;
+}
+.hero-sub {
+  font-size: 13px;
+  letter-spacing: 8px;
+  margin: 16px 0 27px;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+.hero-sub span {
+  font-size: 8px;
+  letter-spacing: 2px;
+  border-left: 1px solid #b1bdac55;
+  padding-left: 20px;
+  color: var(--muted);
+}
+.intro {
+  font-size: 13px;
+  line-height: 1.85;
+  max-width: 390px;
+  color: #aabeb7;
+}
+.intro-lead {
+  display: block;
+  font-size: 19px;
+  line-height: 1.5;
+  color: #e5e9dc;
+  margin-bottom: 14px;
+  letter-spacing: -0.2px;
+}
+.intro strong {
+  display: block;
+  margin-top: 6px;
+  color: #d6c7a4;
+  font-size: 12px;
+}
+.menu-nav {
+  max-width: 350px;
+  gap: 7px;
+  margin-top: 25px;
+}
+.action {
+  padding: 14px 17px;
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  min-height: 47px;
+  background: #152b3480;
+  border-color: #b1cab123;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    transform 0.15s;
+}
+.action:hover {
+  transform: translateX(3px);
+  background: #29433e99;
+  border-color: #d9bc8566;
+}
+.action.primary {
+  background: linear-gradient(110deg, #e5c994, #c8a66f);
+  border-color: #ebd4a1;
+  box-shadow: 0 4px 24px #050e1744;
+}
+.action.primary:hover {
+  background: linear-gradient(110deg, #f0d6a6, #d5b77f);
+}
+.action span {
+  font-size: 18px;
+  font-weight: 400;
+}
+.menu-footer {
+  padding-top: 15px;
+  font-size: 9px;
+  letter-spacing: 1.4px;
+}
+.menu-footer .text-button {
+  padding: 0 0 0 10px;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+.expedition-card {
+  padding: 26px 0 26px 30px;
+  border-left: 1px solid #d6d3b54d;
+  align-self: center;
+  max-width: 375px;
+  justify-self: end;
+  background: linear-gradient(90deg, #10292c66, transparent);
+}
+.expedition-card .eyebrow {
+  font-size: 8px;
+  color: #d2d9c5;
+  letter-spacing: 1.8px;
+}
+.destination-number {
+  font:
+    74px/0.95 Impact,
+    'Arial Narrow',
+    Arial,
+    sans-serif;
+  color: #e4d5af;
+  margin: 26px 0 21px;
+}
+.destination-number span {
+  font:
+    11px 'Courier New',
+    monospace;
+  color: #abbfb0;
+  letter-spacing: 2px;
+  margin-left: 15px;
+}
+.expedition-card h2 {
+  font:
+    36px/1.12 Impact,
+    'Arial Narrow',
+    Arial,
+    sans-serif;
+  letter-spacing: 1px;
+  margin: 0 0 17px;
+  color: #e9ebd9;
+}
+.expedition-card p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #c0ccbb;
+  max-width: 290px;
+}
+.expedition-facts {
+  display: flex;
+  gap: 33px;
+  margin: 27px 0;
+  border-top: 1px solid #d6d3b533;
+  padding-top: 21px;
+}
+.expedition-facts strong {
+  display: block;
+  font:
+    22px 'Courier New',
+    monospace;
+  color: var(--gold);
+  font-weight: 400;
+}
+.expedition-facts span {
+  display: block;
+  font:
+    7px 'Courier New',
+    monospace;
+  letter-spacing: 1.6px;
+  color: #b9c5b3;
+  margin-top: 7px;
+}
+.expedition-card .action {
+  background: transparent;
+  max-width: 290px;
+  font-size: 8px;
+  color: #d4dec6;
+  border-color: #d0dcc744;
+}
+.panel {
+  background: linear-gradient(135deg, #10232cf7, #12292be8);
+  border-color: #b1c4b433;
+  padding: 32px 38px;
+  box-shadow: 0 25px 70px #0004;
+}
+.panel h1 {
+  font-size: 45px;
+  letter-spacing: 0.6px;
+  color: #e7e6d3;
+}
+.panel p {
+  font-size: 13px;
+  color: #bccbc1;
+  line-height: 1.85;
+}
+.panel .eyebrow {
+  color: #b9b69c;
+}
+.panel-actions {
+  margin-top: 28px;
+}
+.control-row {
+  font-size: 12px;
+  padding: 11px 0;
+}
+.field {
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+.field select {
+  background: #1d343a;
+  border-color: #b1c4b433;
+  padding: 11px;
+}
+.atlas-detail {
+  padding: 5px 0 22px;
+  min-height: 175px;
+}
+.atlas-detail h2 {
+  font-size: 36px;
+  margin: 12px 0;
+}
+.atlas-detail p {
+  max-width: 660px;
+  margin-bottom: 15px;
+}
+.landmark {
+  font:
+    9px 'Courier New',
+    monospace;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+.atlas-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.atlas-world {
+  background: #1c333b99;
+  border: 1px solid #a6bbae22;
+  color: #c5d1c3;
+  text-align: left;
+  min-height: 64px;
+  padding: 12px;
+  font-size: 11px;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.atlas-world span {
+  display: block;
+  font:
+    8px 'Courier New',
+    monospace;
+  color: var(--world-accent);
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.atlas-world.selected,
+.atlas-world:hover {
+  background: #34433f99;
+  border-color: var(--world-accent);
+}
+.world-card {
+  padding: 14px;
+  background: #25403644;
+}
+.world-card.current {
+  background: #d6b98613;
+}
+.record {
+  padding: 17px 0;
+}
+.hud-top {
+  padding: 25px 30px;
+  background: linear-gradient(#06151ed9, transparent);
+}
+.hud-top h1 {
+  font-size: 27px;
+  letter-spacing: 1px;
+  margin-top: 4px;
+  text-shadow: 0 2px 12px #0006;
+}
+.hud-top .eyebrow {
+  font-size: 8px;
+  color: #b3c5b8;
+  letter-spacing: 2px;
+}
+.clock-block {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  text-align: center;
+}
+.clock-block .eyebrow {
+  font-size: 7px;
+  letter-spacing: 2.5px;
+}
+.clock-block strong {
+  font-size: 31px;
+  letter-spacing: 4px;
+  color: #efdbb7;
+}
+.hud-top > .icon-button {
+  margin-left: auto;
+  background: #122a3399;
+  border-color: #c5d1b933;
+  padding: 8px 12px;
+  min-height: 43px;
+}
+.objective {
+  top: 100px;
+  left: 30px;
+  max-width: 350px;
+  font-size: 10px;
+  letter-spacing: 0.3px;
+  gap: 9px;
+  background: linear-gradient(90deg, #10252bc9, #10252b00);
+  padding: 10px 20px 10px 0;
+}
+.key-seals {
+  gap: 8px;
+  margin-left: 4px;
+}
+.seal {
+  height: 15px;
+  width: 10px;
+}
+.compass {
+  position: absolute;
+  top: 83px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  color: #a8c2b599;
+  font:
+    8px 'Courier New',
+    monospace;
+  letter-spacing: 2px;
+}
+.compass #compass-heading {
+  color: #c4d3c4;
+  border-bottom: 1px solid #c6d5b833;
+  padding-bottom: 7px;
+  font-size: 9px;
+}
+.radar {
+  top: 118px;
+  right: 30px;
+  width: 142px;
+  border-color: #c8d4b728;
+  background: #0d2328aa;
+  box-shadow: 0 0 30px #0002;
+}
+#radar-map {
+  width: 140px;
+  height: 140px;
+  opacity: 0.95;
+}
+.radar-title {
+  font-size: 7px;
+  letter-spacing: 0.5px;
+  color: #b3d7c1;
+}
+.hud-bottom {
+  bottom: 75px;
+  padding: 25px 30px 0;
+  gap: 34px;
+  background: linear-gradient(transparent, #071921cc);
+  align-items: end;
+}
+.health-stat {
+  width: 155px;
+}
+.health-stat strong,
+.weapon-stat strong {
+  font-size: 34px;
+  line-height: 1.1;
+  color: #e9e8d5;
+}
+.weapon-stat strong {
+  color: #e6c38b;
+}
+.health-stat .eyebrow,
+.weapon-stat .eyebrow,
+.score-stat .eyebrow,
+.pod-stat .eyebrow {
+  font-size: 7px;
+  letter-spacing: 1.8px;
+  color: #adbcad;
+}
+.health-stat > div {
+  gap: 10px;
+  margin: 8px 0 10px;
+}
+.health-stat progress {
+  height: 3px;
+}
+.cross {
+  font-size: 20px;
+  color: #97d7bc;
+}
+.lives {
+  font-size: 7px;
+  letter-spacing: 1px;
+}
+.weapon-stat {
+  min-width: 130px;
+  border-left: 1px solid #a7b8a929;
+  padding-left: 27px;
+}
+.pod-stat > div {
+  gap: 8px;
+}
+.ability.icon-button {
+  min-width: 49px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-color: #b1c4b42b;
+  background: #162d33a8;
+  padding: 8px;
+  font-size: 10px;
+  color: #dce4d0;
+}
+.ability kbd {
+  font-size: 8px;
+  border-color: #b1c4b433;
+  background: transparent;
+  padding: 3px;
+}
+.score-stat strong {
+  font-size: 20px;
+  color: #d2d7bd;
+  letter-spacing: 1px;
+}
+.weapon-belt {
+  bottom: 30px;
+  left: 30px;
+  gap: 4px;
+}
+.weapon-slot {
+  padding: 8px 11px;
+  font-size: 8px;
+  letter-spacing: 0.7px;
+  background: #10252bbb;
+  border-color: #b1c4b429;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.weapon-slot.selected {
+  background: #ccb17b1a;
+  border-color: #d8b97d88;
+  color: #e6c78a;
+}
+.bottom-hint {
+  font-size: 7px;
+  bottom: 17px;
+  right: 30px;
+  letter-spacing: 0.9px;
+  color: #b4c8b888;
+}
+.boss-bar {
+  top: 113px;
+  left: 31%;
+  width: 38%;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+.boss-bar small {
+  font-size: 7px;
+  letter-spacing: 1.5px;
+}
+.boss-bar progress {
+  height: 4px;
+}
+#crosshair {
+  width: 18px;
+  height: 18px;
+  opacity: 0.8;
+}
+#crosshair i:nth-child(1),
+#crosshair i:nth-child(2) {
+  left: 8px;
+  height: 4px;
+  width: 1px;
+}
+#crosshair i:nth-child(3),
+#crosshair i:nth-child(4) {
+  top: 8px;
+  width: 4px;
+  height: 1px;
+}
+#hit-marker {
+  font-size: 26px;
+  color: #f5d8a0;
+}
+#notices {
+  top: 23%;
+  font-size: 10px;
+  letter-spacing: 0.6px;
+  background: linear-gradient(90deg, transparent, #0f2735cc, transparent);
+  padding: 12px;
+  max-width: 530px;
+}
+.target-info {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  font:
+    8px 'Courier New',
+    monospace;
+  text-align: center;
+  color: #e3c6ab;
+  letter-spacing: 1.4px;
+  text-shadow: 0 1px 3px #000;
+}
+.target-info progress {
+  height: 2px;
+  margin-top: 8px;
+  opacity: 0.75;
+}
+.target-info progress::-webkit-progress-value {
+  background: #d4947b;
+}
+.waypoint {
+  position: absolute;
+  top: 30%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #e7c99a;
+  text-shadow: 0 2px 5px #0008;
+  opacity: 0.85;
+}
+.waypoint > span {
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1;
+}
+.waypoint strong {
+  font:
+    7px 'Courier New',
+    monospace;
+  letter-spacing: 1.5px;
+}
+.waypoint small {
+  font:
+    8px 'Courier New',
+    monospace;
+  color: #dce0cd;
+}
+#hud:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 calc(var(--damage, 0) * 120px) calc(var(--damage, 0) * 100px) #bd493888;
+  border: 0 solid transparent;
+  transition: box-shadow 0.1s;
+}
+#hud.shielded:after {
+  border: 2px solid #8bcded66;
+  box-shadow: inset 0 0 60px #64b5eb33;
+}
+#hud.frozen {
+  background: linear-gradient(transparent, #689dc514);
+}
+.capture {
+  top: auto;
+  bottom: 160px;
+}
+.capture button {
+  font-size: 11px;
+  border-color: #c1cdb944;
+  background: #0b222ce8;
+  box-shadow: 0 15px 40px #0005;
+  padding: 16px 24px;
+  letter-spacing: 0.5px;
+}
+.capture span {
+  font-size: 9px;
+}
+.map-panel {
+  background: #10252cf5;
+  border-color: #b1c4b444;
+  box-shadow: 0 20px 70px #0008;
+}
+.map-panel h2 {
+  font-size: 25px;
+  color: #e2dfcb;
+}
+.map-panel > small {
+  display: block;
+  margin-top: 12px;
+  font-size: 8px;
+}
+@media (min-width: 1600px) {
+  .menu-body {
+    padding: 55px 0;
+  }
+  .hero-title {
+    font-size: 220px;
+  }
+  .expedition-card {
+    max-width: 440px;
+  }
+  .menu-nav {
+    margin-top: 35px;
+  }
+}
+@media (max-width: 1050px) {
+  .menu-body {
+    gap: 5vw;
+  }
+  .expedition-card {
+    padding-left: 22px;
+    max-width: 310px;
+  }
+  .expedition-card h2 {
+    font-size: 31px;
+  }
+  .expedition-facts {
+    gap: 22px;
+  }
+  .intro-lead {
+    font-size: 17px;
+  }
+  .hero-sub {
+    gap: 15px;
+  }
+  .hero-sub span {
+    font-size: 7px;
+    letter-spacing: 1px;
+    padding-left: 12px;
+  }
+  .hud-bottom {
+    gap: 24px;
+  }
+  .weapon-stat {
+    padding-left: 20px;
+  }
+  .score-stat {
+    display: none;
+  }
+}
+@media (max-width: 750px) {
+  .shell {
+    padding: 24px 6vw;
+  }
+  .menu-body {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .expedition-card {
+    display: none;
+  }
+  .hero-title {
+    font-size: clamp(100px, 22vw, 160px);
+  }
+  .hero-sub {
+    font-size: 11px;
+    letter-spacing: 6px;
+  }
+  .hero-sub span {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+  .intro {
+    max-width: 400px;
+  }
+  .menu-nav {
+    max-width: 400px;
+  }
+  .panel {
+    padding: 25px;
+  }
+  .panel h1 {
+    font-size: 35px;
+  }
+  .atlas-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .atlas-detail {
+    min-height: 0;
+  }
+  .hud-top {
+    padding: 17px;
+  }
+  .hud-top h1 {
+    font-size: 23px;
+  }
+  .hud-top .eyebrow {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+  .clock-block {
+    top: 15px;
+  }
+  .clock-block strong {
+    font-size: 25px;
+    letter-spacing: 2px;
+  }
+  .clock-block .eyebrow {
+    font-size: 6px;
+    letter-spacing: 1px;
+  }
+  .compass {
+    top: 68px;
+    font-size: 7px;
+    gap: 18px;
+  }
+  .compass #compass-heading {
+    font-size: 8px;
+  }
+  .objective {
+    top: 94px;
+    left: 17px;
+    font-size: 9px;
+    max-width: 300px;
+  }
+  .radar {
+    right: 17px;
+    top: 145px;
+    width: 112px;
+  }
+  #radar-map {
+    width: 110px;
+    height: 110px;
+  }
+  .radar-title {
+    font-size: 6px;
+  }
+  .hud-bottom {
+    padding: 20px 17px 0;
+    gap: 18px;
+    bottom: 73px;
+  }
+  .health-stat {
+    width: 112px;
+  }
+  .health-stat strong,
+  .weapon-stat strong {
+    font-size: 29px;
+  }
+  .health-stat > div {
+    gap: 5px;
+  }
+  .weapon-stat {
+    min-width: 80px;
+    padding-left: 16px;
+  }
+  .pod-stat > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  .ability.icon-button {
+    height: 29px;
+    min-width: 41px;
+    padding: 4px;
+    gap: 5px;
+    font-size: 9px;
+  }
+  .ability kbd {
+    font-size: 7px;
+    padding: 2px;
+  }
+  .weapon-belt {
+    left: 17px;
+    bottom: 26px;
+  }
+  .weapon-slot {
+    padding: 7px 6px;
+    font-size: 7px;
+  }
+  .pod-stat .eyebrow {
+    display: none;
+  }
+  .boss-bar {
+    top: 130px;
+    left: 17px;
+    width: 55%;
+    font-size: 9px;
+  }
+  .boss-bar small {
+    display: none;
+  }
+  .waypoint {
+    top: 32%;
+  }
+  .target-info {
+    top: 56%;
+  }
+  #notices {
+    top: 24%;
+    font-size: 9px;
+  }
+}
+@media (max-width: 420px) {
+  .menu-body {
+    padding: 26px 0;
+  }
+  .brand-bar small {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+  .hero-title {
+    font-size: 115px;
+  }
+  .hero-sub {
+    gap: 11px;
+    font-size: 10px;
+    letter-spacing: 5px;
+  }
+  .hero-sub span {
+    font-size: 6px;
+  }
+  .intro-lead {
+    font-size: 17px;
+  }
+  .menu-nav {
+    margin-top: 22px;
+  }
+  .menu-footer {
+    font-size: 7px;
+    letter-spacing: 0.6px;
+  }
+  .menu-footer .text-button {
+    font-size: 7px;
+  }
+  .clock-block {
+    left: 63%;
+  }
+  .hud-top h1 {
+    font-size: 21px;
+  }
+  .clock-block strong {
+    font-size: 23px;
+  }
+  .compass {
+    left: 63%;
+    top: 67px;
+  }
+  .objective {
+    top: 105px;
+  }
+  .hud-bottom {
+    gap: 11px;
+  }
+  .weapon-stat {
+    padding-left: 12px;
+  }
+  .health-stat {
+    width: 103px;
+  }
+  .weapon-slot {
+    padding: 6px 4px;
+    font-size: 6px;
+  }
+  .key-seals {
+    gap: 6px;
+  }
+  .seal {
+    height: 12px;
+    width: 8px;
+  }
+}
+@media (pointer: coarse) {
+  .radar,
+  .weapon-belt,
+  .bottom-hint {
+    display: none !important;
+  }
+  .hud-bottom {
+    bottom: 12px;
+    padding-top: 10px;
+  }
+  .hud-top {
+    padding-top: 12px;
+  }
+  .objective {
+    top: 90px;
+  }
+  .clock-block {
+    top: 10px;
+  }
+  .compass {
+    top: 68px;
+  }
+  .ability.icon-button {
+    min-width: 44px;
+    min-height: 40px;
+  }
+  .capture {
+    display: none !important;
+  }
+  #touch-controls {
+    bottom: 115px;
+  }
+  .boss-bar {
+    top: 102px;
+    left: 32%;
+    width: 36%;
+  }
+  .boss-bar small {
+    display: none;
+  }
+  .waypoint {
+    top: 32%;
+  }
+  .target-info {
+    top: 59%;
+  }
+}
+@media (max-height: 650px) and (min-width: 751px) {
+  .shell {
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+  .menu-body {
+    padding: 20px 0;
+    gap: 8vw;
+  }
+  .hero-title {
+    font-size: 112px;
+    margin: 15px 0 8px;
+  }
+  .hero-sub {
+    margin: 8px 0 15px;
+    font-size: 10px;
+  }
+  .intro-lead {
+    font-size: 16px;
+    margin-bottom: 7px;
+  }
+  .intro {
+    font-size: 11px;
+    margin: 0;
+    line-height: 1.65;
+  }
+  .menu-nav {
+    margin-top: 15px;
+    gap: 5px;
+  }
+  .action {
+    min-height: 38px;
+    padding: 10px 14px;
+    font-size: 9px;
+  }
+  .expedition-card {
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+  .destination-number {
+    font-size: 51px;
+    margin: 16px 0;
+  }
+  .expedition-card h2 {
+    font-size: 27px;
+  }
+  .expedition-card p {
+    font-size: 10px;
+  }
+  .expedition-facts {
+    margin: 18px 0;
+    padding-top: 15px;
+  }
+  .brand-bar {
+    padding-bottom: 12px;
+  }
+  .menu-footer {
+    padding-top: 12px;
+  }
+  .hud-top h1 {
+    font-size: 22px;
+  }
+  .hud-top {
+    padding-top: 13px;
+  }
+  .clock-block {
+    top: 10px;
+  }
+  .objective {
+    top: 83px;
+  }
+  .radar {
+    top: 100px;
+  }
+  .boss-bar {
+    top: 100px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .action:hover {
+    transform: none;
+  }
+}
+@media (min-width: 751px) {
+  .hud-top .eyebrow,
+  .clock-block .eyebrow,
+  .health-stat .eyebrow,
+  .weapon-stat .eyebrow,
+  .score-stat .eyebrow,
+  .pod-stat .eyebrow {
+    font-size: 9px;
+  }
+  .weapon-slot {
+    font-size: 9px;
+  }
+  .bottom-hint {
+    font-size: 8px;
+  }
+  .radar-title {
+    font-size: 8px;
+  }
+  .atlas-world {
+    font-size: 12px;
+  }
+  .waypoint strong {
+    font-size: 9px;
+  }
+  .waypoint small {
+    font-size: 10px;
+  }
+  .target-info {
+    font-size: 10px;
+  }
+}

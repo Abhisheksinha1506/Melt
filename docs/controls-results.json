@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-18T09:13:39.719Z",
+  "checks": [
+    "Starting gameplay focuses the canvas",
+    "Enter switches weapon without clicking the focused pod button",
+    "Space fires without clicking a focused weapon button",
+    "Modified shortcuts do not consume pods or change play state",
+    "Function key default actions are suppressed",
+    "Physical-style function-key presses keep the campaign active without reloading",
+    "Trackpad gestures do not cycle weapons",
+    "Holding pause cannot toggle repeatedly",
+    "Pausing clears held movement",
+    "Stationary camera does not oscillate",
+    "Pointer-lock warp sample does not rotate the camera",
+    "Normal locked mouse motion still aims smoothly",
+    "No browser JavaScript errors"
+  ],
+  "errors": []
+}

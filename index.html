@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101b20" />
+    <meta
+      name="description"
+      content="Melt Reborn — a timed first-person journey across fourteen fractured worlds."
+    />
+    <title>Melt Reborn 3D — The Fracture Chronicles</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101b20'/%3E%3Ctext x='4' y='25' fill='%23e2bb7a' font-size='26' font-family='Arial' font-weight='bold'%3EM%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="edition-3d">
+    <canvas id="world" tabindex="0" aria-label="First person game view"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div id="hud" class="hidden">
+      <header class="hud-top">
+        <div>
+          <span class="eyebrow" id="zone"></span>
+          <h1 id="level-title"></h1>
+        </div>
+        <div class="clock-block">
+          <span class="eyebrow">TIME UNTIL COLLAPSE</span><strong id="clock">60:00</strong>
+        </div>
+        <button id="pause-button" class="icon-button" aria-label="Pause game">
+          Ⅱ <span>ESC</span>
+        </button>
+      </header>
+      <div class="objective">
+        <span class="objective-dot"></span
+        ><span id="objective-text">Recover the three key pods</span>
+        <div class="key-seals" id="key-seals"></div>
+      </div>
+      <div id="boss-bar" class="boss-bar hidden">
+        <span>EDDIE <small>THE KEEPER OF THE FRACTURE</small></span
+        ><progress id="boss-health" max="1" value="1" aria-label="Eddie health"></progress>
+      </div>
+      <div id="compass" class="compass">
+        <span>W</span><span id="compass-heading">090° E</span><span>N</span>
+      </div>
+      <div id="crosshair" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div id="target-info" class="target-info hidden">
+        <span id="target-name"></span
+        ><progress id="target-health" value="1" max="1" aria-label="Target health"></progress>
+      </div>
+      <div id="waypoint" class="waypoint hidden">
+        <span>◇</span><strong id="waypoint-label">KEY POD</strong
+        ><small id="waypoint-distance"></small>
+      </div>
+      <div id="hit-marker" aria-hidden="true">×</div>
+      <div id="notices" role="status" aria-live="polite"></div>
+      <div id="interaction" class="interaction hidden">
+        <kbd>E</kbd> <span>Enter the rift</span>
+      </div>
+      <aside class="radar" id="radar">
+        <div class="radar-title">PROXIMITY SCAN <span>TAB</span></div>
+        <canvas
+          id="radar-map"
+          aria-label="Proximity radar showing nearby enemies and explored terrain"
+        ></canvas>
+      </aside>
+      <footer class="hud-bottom">
+        <div class="health-stat">
+          <span class="eyebrow">VITAL SIGNS</span>
+          <div>
+            <span class="cross">+</span><strong id="health">100</strong
+            ><span class="lives" id="lives">3 LIVES</span>
+          </div>
+          <progress id="health-meter" max="100" value="100" aria-label="Player health"></progress>
+        </div>
+        <div class="weapon-stat">
+          <span class="eyebrow" id="weapon-name">RAIL GUN</span>
+          <div><strong id="ammo">90</strong><span id="ammo-max">/ 300</span></div>
+        </div>
+        <div class="pod-stat">
+          <span class="eyebrow">POD SYSTEMS</span>
+          <div id="abilities"></div>
+        </div>
+        <div class="score-stat">
+          <span class="eyebrow">SCORE</span><strong id="score">000000</strong>
+        </div>
+      </footer>
+      <div class="weapon-belt" id="weapon-belt"></div>
+      <div class="bottom-hint">
+        WASD MOVE <span>·</span> CLICK FIRE <span>·</span> ENTER SWITCH <span>·</span> M MAP
+        <span>·</span> P PAUSE
+      </div>
+    </div>
+    <div id="overlay" class="overlay"></div>
+    <div id="map-panel" class="map-panel hidden">
+      <div>
+        <span class="eyebrow">CARTOGRAPHY POD</span>
+        <h2 id="map-title">Survey map</h2>
+        <button id="close-map" class="icon-button" aria-label="Close map">×</button>
+      </div>
+      <canvas
+        id="full-map"
+        aria-label="Full level map with player, pods, enemies and rift"
+      ></canvas>
+      <p>
+        <span class="legend player">▲ YOU</span><span class="legend enemy">● ENEMY</span
+        ><span class="legend portal">◯ RIFT</span><span class="legend pod">◆ POD</span>
+      </p>
+      <small>M TO CLOSE · THE CLOCK CONTINUES</small>
+    </div>
+    <div id="capture" class="capture hidden">
+      <button id="capture-button">
+        Click to capture mouse <span>Arrow keys also turn · Esc releases cursor</span>
+      </button>
+    </div>
+    <div id="touch-controls" class="hidden" aria-label="Touch game controls">
+      <div class="touch-movement">
+        <button data-hold="forward" aria-label="Move forward">▲</button
+        ><button data-hold="left" aria-label="Strafe left">◀</button
+        ><button data-hold="back" aria-label="Move backward">▼</button
+        ><button data-hold="right" aria-label="Strafe right">▶</button>
+      </div>
+      <div class="touch-actions">
+        <button data-hold="turnLeft" aria-label="Turn left">↶</button
+        ><button data-hold="turnRight" aria-label="Turn right">↷</button
+        ><button id="touch-fire" data-hold="fire">FIRE</button><button id="touch-use">USE</button
+        ><button id="touch-weapon">WEAPON</button><button id="touch-map">MAP</button
+        ><button id="touch-jump">JUMP</button>
+      </div>
+    </div>
+    <noscript
+      >This game needs JavaScript enabled. No installation or external assets are
+      required.</noscript
+    >
+    <link rel="stylesheet" href="polish.css?v=2" />
+    <script type="module" src="src/main.js?v=2"></script>
+  </body>
+</html>

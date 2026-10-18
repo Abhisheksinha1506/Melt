@@ -1,0 +1,19 @@
+{
+  "name": "melt-reborn",
+  "version": "2.0.1",
+  "private": true,
+  "type": "module",
+  "description": "A locally bundled WebGL 3D first-person campaign across fourteen fractured worlds",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node tests/check.mjs",
+    "test:campaign": "node tests/campaign-driver.mjs",
+    "test:browser": "node tests/browser-smoke.mjs",
+    "test:3d": "node tests/browser-3d.mjs",
+    "test:controls": "node tests/browser-controls.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
