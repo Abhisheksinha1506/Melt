@@ -4,8 +4,29 @@ A runnable, locally bundled WebGL 3D browser redevelopment of the timed first-pe
 
 This is a new implementation with real mesh environments, animated 3D enemies, six weapon models, generated maps, and synthesized audio. The previous raycaster has been replaced by a perspective WebGL renderer with lighting, fog, walkable ramps, and elevation-aware shooting. It is **not a port of the original C++ engine or a reproduction of the original maps and models**. The original clone was no longer present in the workspace when implementation started. See [the specification](docs/REDEVELOPMENT.md) for evidence boundaries, design decisions, and differences.
 
-
 ![Melt Architecture](docs/architecture.svg)
+
+<details>
+<summary>Technical Architecture &amp; Audit Flowchart (Mermaid)</summary>
+
+```mermaid
+flowchart TB
+    subgraph Entry["1. Entry & Interface (JavaScript/CSS)"]
+        UI["package.json, main.js"]
+    end
+    subgraph Core["2. Audited Code Modules"]
+        Logic["boot, clearInput, focusGame, capture"]
+    end
+    subgraph Data["3. State, Assets & Integrations"]
+        Store["Three.js"]
+        Audit["[AUDIT] No CI/CD workflow (.github/workflows)"]
+    end
+    UI -->|"Invokes / Events"| Logic
+    Logic -->|"Reads / Writes"| Store
+    Logic -.->|"Audit Finding"| Audit
+```
+
+</details>
 
 ## Run
 
