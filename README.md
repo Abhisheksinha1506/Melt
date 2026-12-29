@@ -172,3 +172,13 @@ No original code tree or database was modified. There are no runtime network dep
 Game keys no longer activate focused HUD buttons as well as their intended action. F1–F12 default browser actions are blocked during play where supported; browser modifier shortcuts never consume game resources. Trackpad gestures are filtered rather than interpreted as repeated weapon changes. Mouse capture resets pending look input and filters sudden warp samples. Idle camera sway is disabled.
 
 Keyboard settings and menu controls keep their normal behavior. Some operating-system shortcuts cannot be cancelled by a web page. Run the input policies with `node --test tests/controls.test.mjs` and optional browser regression with `node tests/browser-controls.mjs`.
+
+## Additional Test Scripts (`package.json`)
+
+| Command | Description |
+| :--- | :--- |
+| `npm run test:browser` | Run headless browser smoke tests (`tests/browser-smoke.mjs`) |
+| `npm run test:3d` | Run 3D rendering verification (`tests/browser-3d.mjs`) |
+| `npm run test:controls` | Run input/controls tests (`tests/browser-controls.mjs`) |
+| `npm run test:campaign` | Run campaign driver tests (`tests/campaign-driver.mjs`) |
+| `npm run check` | Run integrity check script (`tests/check.mjs`) |
