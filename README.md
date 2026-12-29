@@ -4,6 +4,9 @@ A runnable, locally bundled WebGL 3D browser redevelopment of the timed first-pe
 
 This is a new implementation with real mesh environments, animated 3D enemies, six weapon models, generated maps, and synthesized audio. The previous raycaster has been replaced by a perspective WebGL renderer with lighting, fog, walkable ramps, and elevation-aware shooting. It is **not a port of the original C++ engine or a reproduction of the original maps and models**. The original clone was no longer present in the workspace when implementation started. See [the specification](docs/REDEVELOPMENT.md) for evidence boundaries, design decisions, and differences.
 
+
+![Melt Architecture](docs/architecture.svg)
+
 ## Run
 
 Requires Node.js 18 or later and a modern browser supporting ES modules and WebGL2, with graphics acceleration enabled. No package installation or build step is needed. Three.js 0.180.0 is included locally under its MIT licence.
